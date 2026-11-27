@@ -86,6 +86,9 @@
   .filter button.on{background:var(--brand);border-color:var(--brand);color:#fff}
   footer{font-size:14px;color:var(--muted);text-align:center;margin-top:30px;line-height:1.6}
   footer a{color:var(--muted)}
+  .mlink{display:block;margin-top:12px;background:#fff;border:2px solid var(--ok);color:var(--ok);text-align:center;border-radius:14px;padding:11px;text-decoration:none;font-weight:700}
+  .help{background:#f3f0ff;border-radius:14px;padding:10px 12px;margin-top:10px;font-size:16px}
+  .help a{display:block;color:#5f3dc4;text-decoration:none;padding:4px 0}
 </style>
 </head>
 <body>
@@ -114,6 +117,8 @@
         <li>ప్రభుత్వ పథకానికి అప్లై చేయడం <b>ఉచితం</b>. లిస్ట్‌లో పేరు పెట్టిస్తామని ఎవరైనా డబ్బు అడిగితే ఇవ్వకండి.</li>
         <li>మీ ఫోన్‌కి వచ్చే [[OTP|One Time Password - ఫోన్‌కి వచ్చే రహస్య కోడ్]] ఎవరికీ చెప్పకండి. ప్రభుత్వ అధికారులు ఫోన్‌లో OTP అడగరు.</li>
         <li>అధికారిక సైట్లు ఎక్కువగా <b>.gov.in</b> తో ముగుస్తాయి.</li>
+        <li>ఆన్‌లైన్‌లో డబ్బు మోసపోతే వెంటనే <a href="tel:1930"><b>1930</b></a> కి ఫోన్ చేయండి (సైబర్ క్రైమ్ హెల్ప్‌లైన్, ఉచితం).</li>
+        <li>🗺️ "మ్యాప్‌లో చూడండి" నొక్కితే Google Maps మీ ఫోన్‌లోనే దగ్గర్లోని ఆఫీస్ చూపిస్తుంది. మీ లొకేషన్ మాకు రాదు.</li>
       </ul>
     </div>
   </section>
@@ -201,6 +206,11 @@ function pick(k,v){
   if(step>=QUESTIONS.length){ showResults(); } else { renderQ(); }
 }
 
+function mapHTML(s){ const e=EXTRA[s.id]; if(!e||!e.map) return "";
+  const q=encodeURIComponent(e.map[1]+" near me");
+  return `<a class="mlink" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">🗺️ మీ దగ్గర్లోని ${e.map[0]} మ్యాప్‌లో చూడండి</a>`; }
+function helpHTML(s){ const e=EXTRA[s.id]; if(!e||!e.help) return "";
+  return `<div class="help">☎️ <b>సమస్య వస్తే ఫోన్ చేయండి:</b>${e.help.map(([l,n])=>`<a href="tel:${n.replace(/-/g,"")}">${l}: <b>${n}</b></a>`).join("")}</div>`; }
 function cardHTML(s){
   const steps = s.noSteps ? s.steps : s.steps.concat(COMMON_STEPS_END);
   return `<details class="card" id="c-${s.id}">
@@ -215,6 +225,7 @@ function cardHTML(s){
       <h4>👣 ఎలా అప్లై చేయాలి? (స్టెప్ బై స్టెప్)</h4>
       <ol class="steps">${steps.map(x=>`<li>${tt(x)}</li>`).join("")}</ol>
       <div class="where">📍 <b>ఎక్కడ:</b> ${tt(s.where)}</div>
+      ${mapHTML(s)}${helpHTML(s)}
       <div class="note">⚠️ ${tt(s.note)}</div>
       <a class="olink" href="${s.link}" target="_blank" rel="noopener">🔗 ${s.linkText} ఓపెన్ చేయండి</a>
       <div class="ver">✔️ చివరిగా చెక్ చేసింది: ${VERIFIED} · ప్రభుత్వం మార్చవచ్చు, అధికారిక సైట్‌లో కన్ఫర్మ్ చేసుకోండి.</div>

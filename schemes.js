@@ -250,7 +250,7 @@ const SCHEMES = [
     where: "Ayushman యాప్ / ఆయుష్మాన్ హాస్పిటల్ / CSC",
     link: "https://beneficiary.nha.gov.in/",
     linkText: "ఆయుష్మాన్ అధికారిక సైట్",
-    note: "హెల్ప్‌లైన్: 14555 (ఉచితం)",
+    note: "కార్డు కోసం ఎవరైనా డబ్బు అడిగితే ఇవ్వకండి. ఇది పూర్తిగా ఉచితం.",
     eligible: a => a.age === "70+"
   },
   {
@@ -363,6 +363,28 @@ const SCHEMES = [
     eligible: a => a.kids === "yes"
   }
 ];
+
+// 📍 మ్యాప్ (Google Maps ఫోన్ లొకేషన్ వాడుతుంది, మనం ఏమీ సేవ్ చేయం) + ☎️ హెల్ప్‌లైన్ (కన్ఫర్మ్ అయినవి మాత్రమే)
+const EXTRA = {
+  talliki:      { map: ["గ్రామ / వార్డు సచివాలయం", "Grama Ward Sachivalayam"] },
+  annadata:     { map: ["రైతు సేవా కేంద్రం", "Rythu Seva Kendram"], help: [["PM-కిసాన్ హెల్ప్‌లైన్", "155261"]] },
+  ntrpension:   { map: ["గ్రామ / వార్డు సచివాలయం", "Grama Ward Sachivalayam"] },
+  deepam:       { map: ["గ్యాస్ ఏజెన్సీ", "LPG gas agency"], help: [["గ్యాస్ లీక్ అత్యవసరం (24 గంటలు)", "1906"]] },
+  streeshakti:  { map: ["బస్ స్టాండ్", "APSRTC bus stand"] },
+  rythubharosa: { map: ["మండల వ్యవసాయ ఆఫీస్", "Mandal Agriculture Office"] },
+  mahalakshmibus:{ map: ["బస్ స్టాండ్", "TGSRTC bus stand"] },
+  gas500:       { map: ["గ్యాస్ ఏజెన్సీ", "LPG gas agency"], help: [["గ్యాస్ లీక్ అత్యవసరం (24 గంటలు)", "1906"]] },
+  gruhajyothi:  { map: ["కరెంట్ ఆఫీస్", "electricity office"] },
+  indiramma:    { map: ["మండల ఆఫీస్ (MRO)", "MRO office"] },
+  pmkisan:      { map: ["మీసేవ / CSC సెంటర్", "Mee Seva center"], help: [["PM-కిసాన్ హెల్ప్‌లైన్", "155261"], ["PM-కిసాన్ (ఢిల్లీ ఆఫీస్)", "011-24300606"]] },
+  vayvandana:   { map: ["ఆయుష్మాన్ హాస్పిటల్", "Ayushman Bharat empanelled hospital"], help: [["ఆయుష్మాన్ హెల్ప్‌లైన్ (ఉచితం)", "14555"]] },
+  ujjwala:      { map: ["గ్యాస్ ఏజెన్సీ", "LPG gas agency"], help: [["ఉజ్వల హెల్ప్‌లైన్", "1800-266-6696"], ["గ్యాస్ లీక్ అత్యవసరం", "1906"]] },
+  sukanya:      { map: ["పోస్టాఫీస్", "post office"] },
+  apy:          { map: ["బ్యాంక్", "bank"], help: [["జన సురక్ష హెల్ప్‌లైన్ (ఉచితం)", "1800-180-1111"]] },
+  pmsby:        { map: ["బ్యాంక్", "bank"], help: [["జన సురక్ష హెల్ప్‌లైన్ (ఉచితం)", "1800-180-1111"]] },
+  pmjjby:       { map: ["బ్యాంక్", "bank"], help: [["జన సురక్ష హెల్ప్‌లైన్ (ఉచితం)", "1800-180-1111"]] },
+  nsp:          { map: ["మీసేవ / CSC సెంటర్", "Mee Seva center"] }
+};
 
 const ALERTS = [
   { until: "2026-11-30", emoji: "🔥", text: "<b>ఆంధ్ర దీపం-2:</b> ఆగస్ట్–నవంబర్ టైమ్ <b>నవంబర్ 30</b> తో అయిపోతుంది. ఇంకా ఉచిత సిలిండర్ బుక్ చేయకపోతే ఈరోజే చేయండి. (మీ గ్యాస్ ఏజెన్సీలో కన్ఫర్మ్ చేసుకోండి.)" },
