@@ -234,7 +234,7 @@ function showResults(){
 
 // హోమ్: అలర్ట్స్ + అన్ని పథకాలు
 document.getElementById("ver").textContent=VERIFIED;
-document.getElementById("alerts").innerHTML=ALERTS.map(a=>`<div class="alert"><span class="e">${a.emoji}</span><div>${a.text}</div></div>`).join("");
+document.getElementById("alerts").innerHTML=ALERTS.filter(a=>!a.until||new Date()<=new Date(a.until+"T23:59:59+05:30")).map(a=>`<div class="alert"><span class="e">${a.emoji}</span><div>${a.text}</div></div>`).join("");
 const FILTERS=[["all","అన్నీ"],["AP","ఆంధ్ర"],["TS","తెలంగాణ"],["ALL","కేంద్రం"]];
 function renderAll(f){
   document.getElementById("filter").innerHTML=FILTERS.map(([k,l])=>`<button class="${k===f?"on":""}" onclick="renderAll('${k}')">${l}</button>`).join("");
