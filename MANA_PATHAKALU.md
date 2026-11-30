@@ -53,3 +53,4 @@
 - Property: URL prefix https://priyaraje88sh-blip.github.io/mana-pathakalu/ (ప్రియా Gmail, వేరే ప్రాజెక్ట్‌లతో సంబంధం లేదు). Ownership verified (HTML file google987ff4263e32af80.html, ఈ ఫైల్ ఎప్పుడూ తీసేయకూడదు).
 - sitemap.xml submitted ("Couldn't fetch" మొదట చూపింది, సాధారణం, Google మళ్ళీ ప్రయత్నిస్తుంది). హోమ్ పేజీకి Indexing requested ✅ (priority crawl queue).
 - తర్వాత: 1-2 రోజుల్లో Search Console లో Pages / Sitemaps స్టేటస్ చెక్ చేయాలి. సెర్చ్‌లో కనిపించడానికి రోజులు-వారాలు పడొచ్చు. ఈలోగా WhatsApp / Shorts లింక్ షేర్‌తో ట్రాఫిక్.
+- 🔎 SEO (30 నవంబర్): ప్రతి పథకానికి సొంత పేజీ `pathakam/<id>.html` (title, description, FAQ schema, స్టెప్స్, WhatsApp షేర్). `node build_pages.js` ఈ పేజీలు + sitemap.xml + హోమ్ లిస్ట్ ఆటోగా తయారు చేస్తుంది. schemes.js మార్చాక ఇది తప్పకుండా రన్ చేయాలి.

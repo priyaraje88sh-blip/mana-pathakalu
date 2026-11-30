@@ -129,6 +129,10 @@
     <h3 class="sec">📋 అన్ని పథకాలు</h3>
     <div class="filter" id="filter"></div>
     <div id="all"></div>
+    <!--pages-->
+    <h3 class="sec">📚 ప్రతి పథకం పూర్తి వివరాలు</h3>
+    <ul id="plist"><li><a href="pathakam/talliki.html">👩‍👧 తల్లికి వందనం</a></li><li><a href="pathakam/annadata.html">🌾 అన్నదాత సుఖీభవ</a></li><li><a href="pathakam/ntrpension.html">👵 NTR భరోసా పెన్షన్</a></li><li><a href="pathakam/deepam.html">🔥 దీపం-2 (ఉచిత గ్యాస్)</a></li><li><a href="pathakam/streeshakti.html">🚌 స్త్రీ శక్తి (ఉచిత బస్సు)</a></li><li><a href="pathakam/rythubharosa.html">🌾 రైతు భరోసా</a></li><li><a href="pathakam/mahalakshmibus.html">🚌 మహాలక్ష్మి (ఉచిత బస్సు)</a></li><li><a href="pathakam/gas500.html">🔥 మహాలక్ష్మి ₹500 గ్యాస్</a></li><li><a href="pathakam/gruhajyothi.html">💡 గృహ జ్యోతి (ఉచిత కరెంట్)</a></li><li><a href="pathakam/indiramma.html">🏠 ఇందిరమ్మ ఇళ్లు</a></li><li><a href="pathakam/pmkisan.html">🚜 PM-కిసాన్</a></li><li><a href="pathakam/vayvandana.html">🏥 ఆయుష్మాన్ వయ వందన కార్డు</a></li><li><a href="pathakam/ujjwala.html">🧯 PM ఉజ్వల యోజన</a></li><li><a href="pathakam/sukanya.html">👧 సుకన్య సమృద్ధి యోజన</a></li><li><a href="pathakam/apy.html">🧓 అటల్ పెన్షన్ యోజన</a></li><li><a href="pathakam/pmsby.html">🛡️ PM సురక్ష బీమా</a></li><li><a href="pathakam/pmjjby.html">❤️ PM జీవన జ్యోతి బీమా</a></li><li><a href="pathakam/nsp.html">🎓 స్కాలర్‌షిప్‌లు (NSP)</a></li></ul>
+    <!--/pages-->
     <div class="safe">
       <b>🛡️ మోసపోకండి, గుర్తుంచుకోండి:</b>
       <ul>
@@ -285,6 +289,7 @@ function renderAll(f){
   document.getElementById("all").innerHTML=SCHEMES.filter(s=>f==="all"||s.state===f).map(cardHTML).join("");
 }
 renderAll("all");
+if(location.hash==="#quiz") startQuiz();
 // హోమ్‌లో ఉన్న [[..]] టెక్స్ట్‌కి కూడా
 document.querySelectorAll(".safe li").forEach(li=>li.innerHTML=tt(li.innerHTML));
 </script>
