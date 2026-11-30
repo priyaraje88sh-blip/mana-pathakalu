@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>మన పథకాలు – మీకు ఏ ప్రభుత్వ పథకం వస్తుంది? సింపుల్ తెలుగులో</title>
-<meta name="description" content="1 నిమిషంలో మీకు వచ్చే ఆంధ్ర, తెలంగాణ, కేంద్ర ప్రభుత్వ పథకాలు తెలుసుకోండి. ఎలా అప్లై చేయాలో స్టెప్ బై స్టెప్ తెలుగులో. ఇది ప్రభుత్వ వెబ్‌సైట్ కాదు.">
+<meta name="description" content="ప్రభుత్వ పథకాలు, ఉద్యోగాలు, భూమి పత్రాలు (1-B, అడంగల్, పహాణీ), ఉచిత రెజ్యూమ్ మేకర్ - సింపుల్ తెలుగులో. 1 నిమిషంలో మీకు వచ్చే ఆంధ్ర, తెలంగాణ, కేంద్ర ప్రభుత్వ పథకాలు తెలుసుకోండి. ఎలా అప్లై చేయాలో స్టెప్ బై స్టెప్ తెలుగులో. ఇది ప్రభుత్వ వెబ్‌సైట్ కాదు.">
 <meta property="og:title" content="మీకు ఏ ప్రభుత్వ పథకం వస్తుంది? 1 నిమిషంలో చెక్ చేయండి">
 <meta property="og:description" content="ఆంధ్ర + తెలంగాణ + కేంద్ర పథకాలు. సింపుల్ తెలుగులో, స్టెప్ బై స్టెప్.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🪔</text></svg>">
@@ -92,6 +92,21 @@
   .mlink{display:block;margin-top:12px;background:#fff;border:2px solid var(--ok);color:var(--ok);text-align:center;border-radius:14px;padding:11px;text-decoration:none;font-weight:700}
   .help{background:#f3f0ff;border-radius:14px;padding:10px 12px;margin-top:10px;font-size:16px}
   .help a{display:block;color:#5f3dc4;text-decoration:none;padding:4px 0}
+  .bnav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:40;box-shadow:0 -4px 16px rgba(0,0,0,.06)}
+  .bnav button{flex:1;background:none;border:0;font:inherit;font-size:13px;font-weight:600;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:0;padding:4px 0;cursor:pointer;min-height:48px}
+  .bnav button span{font-size:22px;line-height:1.2}
+  .bnav button.on{color:var(--brand)}
+  body{padding-bottom:84px}
+  .fl{display:block;font-weight:600;font-size:16px;margin:12px 0}
+  .fl input,.fl textarea,.fl select{display:block;width:100%;margin-top:4px;font:inherit;font-size:16px;font-weight:400;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+  .fl input:focus,.fl textarea:focus{outline:none;border-color:var(--brand)}
+  .cv{background:#fff;color:#111;border-radius:12px;padding:24px;margin:16px 0;font-family:Georgia,serif;font-size:15px;line-height:1.5;border:1px solid #ddd}
+  .cv h1{margin:0;font-size:26px}.cv .cvc{color:#444;font-size:14px;margin-bottom:8px}
+  .cv h3{font-size:15px;text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid #e8590c;margin:14px 0 6px;padding-bottom:2px}
+  .cv ul{margin:0;padding-left:20px}.cv p{margin:0}
+  .dbtn{border:2px solid var(--line);background:#fff;border-radius:10px;padding:6px 10px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+  .dbtn.del{color:var(--warn)}
+  @media print{body *{visibility:hidden}#cv,#cv *{visibility:visible}#cv{position:absolute;left:0;top:0;width:100%;border:0;margin:0}.bnav,.notgov{display:none}}
 </style>
 </head>
 <body>
@@ -148,6 +163,11 @@
     <button class="btn btn-ghost" onclick="goHome()">🏠 హోమ్</button>
   </section>
 
+  <section id="jobs" style="display:none"></section>
+  <section id="resume" style="display:none"></section>
+  <section id="land" style="display:none"></section>
+  <section id="docs" style="display:none"></section>
+
   <footer>
     <p>ఈ సమాచారం ప్రభుత్వ ప్రకటనలు, అధికారిక సైట్ల నుంచి తీసుకున్నది. చివరిగా చెక్ చేసింది: <b id="ver"></b>.<br>
     ప్రభుత్వం రూల్స్ మార్చవచ్చు. "అర్హత ఉండొచ్చు" అంటే గ్యారంటీ కాదు, తుది నిర్ణయం ప్రభుత్వానిదే. అప్లై చేసే ముందు అధికారిక సైట్ / సచివాలయంలో కన్ఫర్మ్ చేసుకోండి.</p>
@@ -157,7 +177,14 @@
 </div>
 <div id="tip" onclick="this.style.display='none'"></div>
 
+<nav class="bnav" id="bnav">
+  <button data-t="home" class="on" onclick="go('home')"><span>🎁</span>పథకాలు</button>
+  <button data-t="jobs" onclick="go('jobs')"><span>💼</span>ఉద్యోగాలు</button>
+  <button data-t="land" onclick="go('land')"><span>🌾</span>భూమి</button>
+  <button data-t="docs" onclick="go('docs')"><span>📁</span>నా పత్రాలు</button>
+</nav>
 <script src="schemes.js"></script>
+<script src="extra.js"></script>
 <script>
 const QUESTIONS = [
   { k:"state", q:"మీరు ఏ రాష్ట్రంలో ఉంటారు?", o:[["AP","🌊","ఆంధ్రప్రదేశ్"],["TS","🏰","తెలంగాణ"]] },
@@ -189,7 +216,10 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("mouseover",e=>{const t=e.target.closest&&e.target.closest(".t"); if(t&&matchMedia("(hover:hover)").matches){t.click();}});
 
-function show(id){ ["home","quiz","results"].forEach(s=>document.getElementById(s).style.display = s===id?"block":"none"); window.scrollTo(0,0); }
+function show(id){ ["home","quiz","results","jobs","resume","land","docs"].forEach(s=>document.getElementById(s).style.display = s===id?"block":"none");
+  const tab={quiz:"home",results:"home",resume:"jobs"}[id]||id;
+  document.querySelectorAll("#bnav button").forEach(b=>b.classList.toggle("on",b.dataset.t===tab)); window.scrollTo(0,0); }
+function go(id){ if(id==="jobs")renderJobs(); if(id==="resume")renderResume(); if(id==="land")renderLand(); if(id==="docs")renderDocs(); show(id); }
 function goHome(){ show("home"); }
 function startQuiz(){ step=0; ans={}; show("quiz"); renderQ(); }
 function back(){ if(step===0){goHome();return;} step--; renderQ(); }
